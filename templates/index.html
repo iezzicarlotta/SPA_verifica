@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <title>Machine Learning SPA</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header>
+    <h1>Single Page App - Verifica ITIS</h1>
+    <p>Addestra e valuta modelli di Machine Learning sul dataset fornito</p>
+  </header>
+
+  <section id="dataset">
+    <h2>Anteprima Dataset</h2>
+    <button id="toggle-preview">Mostra anteprima</button>
+    <div id="preview-container" style="display:none;">
+      <table id="data-table"></table>
+    </div>
+  </section>
+
+  <section id="training">
+    <h2>Configurazione Modello</h2>
+    <label>Target:
+      <select id="target"></select>
+    </label>
+    <label>Algoritmo:
+      <select id="algorithm">
+        <option>LogisticRegression</option>
+        <option>RandomForest</option>
+        <option>SVC</option>
+        <option>KNeighbors</option>
+      </select>
+    </label>
+    <div id="params"></div>
+    <div id="hyperparams-info">
+      <h3>Guida agli Iperparametri</h3>
+      <ul id="params-info-list"></ul>
+      </div>
+      <label>Test size (%): 
+        <input type="number" id="test-size" value="20" step="1" min="2" max="99">
+      </label>
+    <button id="train-btn">Addestra</button>
+  </section>
+
+  <section id="results" class="hidden">
+    <h2>Risultati</h2>
+    <p id="metrics"></p>
+    <div id="cm"></div>
+    <pre id="report"></pre>
+  </section>
+
+  <section id="download" class="hidden">
+    <h2>Scarica Miglior Modello</h2>
+    <button id="download-btn">Download .joblib</button>
+  </section>
+
+  <script src="/static/script.js"></script>
+</body>
+</html>
